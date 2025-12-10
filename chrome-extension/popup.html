@@ -1,0 +1,903 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="UTF-8">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      width: 380px;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: linear-gradient(180deg, #09090b 0%, #0c0c0f 100%);
+      color: #e4e4e7;
+    }
+
+    .container {
+      padding: 20px;
+    }
+
+    /* Header */
+    .header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      margin-bottom: 20px;
+    }
+
+    .logo {
+      width: 44px;
+      height: 44px;
+      background: linear-gradient(135deg, #6366f1, #8b5cf6);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3);
+    }
+
+    .header-text h1 {
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+    .header-text p {
+      font-size: 11px;
+      color: #71717a;
+      margin-top: 2px;
+    }
+
+    /* Status */
+    .status-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 14px;
+      background: rgba(255, 255, 255, 0.03);
+      border-radius: 10px;
+      margin-bottom: 16px;
+      font-size: 13px;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #52525b;
+    }
+
+    .status-dot.connected {
+      background: #22c55e;
+      box-shadow: 0 0 8px rgba(34, 197, 94, 0.5);
+    }
+
+    .status-dot.error {
+      background: #ef4444;
+    }
+
+    .status-text {
+      color: #a1a1aa;
+    }
+
+    /* Views */
+    .view {
+      display: none;
+    }
+
+    .view.active {
+      display: block;
+      animation: fadeIn 0.2s;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+      }
+
+      to {
+        opacity: 1;
+      }
+    }
+
+    /* Setup cards */
+    .setup-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .setup-card {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 16px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .setup-card:hover {
+      background: rgba(255, 255, 255, 0.05);
+      border-color: rgba(255, 255, 255, 0.1);
+      transform: translateY(-1px);
+    }
+
+    .setup-icon {
+      width: 42px;
+      height: 42px;
+      background: rgba(99, 102, 241, 0.15);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+
+    .setup-card.join .setup-icon {
+      background: rgba(34, 197, 94, 0.15);
+    }
+
+    .setup-info h3 {
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    .setup-info p {
+      font-size: 12px;
+      color: #71717a;
+      margin-top: 2px;
+    }
+
+    /* Instructions */
+    .instructions {
+      margin-top: 16px;
+      padding: 14px;
+      background: rgba(99, 102, 241, 0.08);
+      border: 1px solid rgba(99, 102, 241, 0.15);
+      border-radius: 10px;
+    }
+
+    .instructions h4 {
+      font-size: 12px;
+      font-weight: 600;
+      color: #a5b4fc;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .instructions ol {
+      font-size: 11px;
+      color: #a1a1aa;
+      line-height: 1.6;
+      padding-left: 16px;
+    }
+
+    .instructions li {
+      margin-bottom: 6px;
+    }
+
+    .instructions code {
+      background: rgba(0, 0, 0, 0.3);
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-family: 'SF Mono', Monaco, monospace;
+      font-size: 10px;
+      color: #f0abfc;
+    }
+
+    .instructions .important {
+      margin-top: 10px;
+      padding: 8px 10px;
+      background: rgba(251, 191, 36, 0.1);
+      border: 1px solid rgba(251, 191, 36, 0.2);
+      border-radius: 6px;
+      font-size: 11px;
+      color: #fcd34d;
+    }
+
+    /* Forms */
+    .form-section {
+      margin-bottom: 20px;
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    label {
+      display: block;
+      font-size: 12px;
+      font-weight: 500;
+      color: #a1a1aa;
+      margin-bottom: 6px;
+    }
+
+    input[type="text"],
+    input[type="url"],
+    textarea {
+      width: 100%;
+      padding: 11px 12px;
+      background: rgba(0, 0, 0, 0.3);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 8px;
+      color: #e4e4e7;
+      font-size: 13px;
+      transition: border-color 0.15s;
+      font-family: inherit;
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 60px;
+    }
+
+    input:focus,
+    textarea:focus {
+      outline: none;
+      border-color: #6366f1;
+    }
+
+    input::placeholder,
+    textarea::placeholder {
+      color: #3f3f46;
+    }
+
+    input.mono,
+    textarea.mono {
+      font-family: 'SF Mono', Monaco, 'Courier New', monospace;
+      font-size: 11px;
+    }
+
+    .help {
+      font-size: 11px;
+      color: #52525b;
+      margin-top: 6px;
+      line-height: 1.4;
+    }
+
+    /* Copy field */
+    .copy-field {
+      display: flex;
+      gap: 8px;
+    }
+
+    .copy-field input,
+    .copy-field textarea {
+      flex: 1;
+    }
+
+    .copy-btn {
+      padding: 0 14px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 8px;
+      color: #a1a1aa;
+      font-size: 12px;
+      cursor: pointer;
+      transition: all 0.15s;
+      white-space: nowrap;
+    }
+
+    .copy-btn:hover {
+      background: rgba(255, 255, 255, 0.1);
+      color: #e4e4e7;
+    }
+
+    .copy-btn.copied {
+      background: rgba(34, 197, 94, 0.2);
+      color: #86efac;
+      border-color: rgba(34, 197, 94, 0.3);
+    }
+
+    /* Buttons */
+    .btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 12px 16px;
+      border: none;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #6366f1, #7c3aed);
+      color: white;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(99, 102, 241, 0.4);
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.06);
+      color: #a1a1aa;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.1);
+      color: #e4e4e7;
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .btn-row .btn {
+      flex: 1;
+    }
+
+    /* Info card */
+    .info-card {
+      padding: 14px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 10px;
+      margin-bottom: 12px;
+    }
+
+    .info-row {
+      display: flex;
+      flex-direction: column;
+      padding: 6px 0;
+      font-size: 13px;
+    }
+
+    .info-row+.info-row {
+      border-top: 1px solid rgba(255, 255, 255, 0.04);
+      margin-top: 6px;
+      padding-top: 10px;
+    }
+
+    .info-label {
+      color: #71717a;
+      font-size: 11px;
+      margin-bottom: 4px;
+    }
+
+    .info-value {
+      color: #e4e4e7;
+      font-family: 'SF Mono', Monaco, monospace;
+      font-size: 11px;
+      word-break: break-all;
+      line-height: 1.4;
+    }
+
+    /* Toggle */
+    .toggle-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .toggle-row:last-child {
+      border-bottom: none;
+    }
+
+    .toggle-info h4 {
+      font-size: 13px;
+      font-weight: 500;
+    }
+
+    .toggle-info p {
+      font-size: 11px;
+      color: #71717a;
+      margin-top: 2px;
+    }
+
+    .toggle {
+      width: 44px;
+      height: 24px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      position: relative;
+      cursor: pointer;
+      transition: background 0.2s;
+      flex-shrink: 0;
+    }
+
+    .toggle.on {
+      background: #6366f1;
+    }
+
+    .toggle::after {
+      content: '';
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      background: white;
+      border-radius: 50%;
+      top: 3px;
+      left: 3px;
+      transition: transform 0.2s;
+    }
+
+    .toggle.on::after {
+      transform: translateX(20px);
+    }
+
+    /* Back link */
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: #71717a;
+      font-size: 12px;
+      cursor: pointer;
+      margin-bottom: 16px;
+      transition: color 0.15s;
+    }
+
+    .back-link:hover {
+      color: #a1a1aa;
+    }
+
+    /* Footer */
+    .footer {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      font-size: 11px;
+    }
+
+    .footer a {
+      color: #52525b;
+      text-decoration: none;
+      cursor: pointer;
+      transition: color 0.15s;
+    }
+
+    .footer a:hover {
+      color: #71717a;
+    }
+
+    /* Privacy note */
+    .privacy-note {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 12px 14px;
+      background: rgba(34, 197, 94, 0.08);
+      border: 1px solid rgba(34, 197, 94, 0.15);
+      border-radius: 10px;
+      font-size: 11px;
+      color: #86efac;
+      line-height: 1.5;
+      margin-top: 16px;
+    }
+
+    /* Error message */
+    .error-msg {
+      padding: 10px 14px;
+      background: rgba(239, 68, 68, 0.1);
+      border: 1px solid rgba(239, 68, 68, 0.2);
+      border-radius: 8px;
+      color: #fca5a5;
+      font-size: 12px;
+      margin-bottom: 14px;
+      display: none;
+    }
+
+    .error-msg.show {
+      display: block;
+    }
+
+    /* Section header */
+    .section-header {
+      font-size: 11px;
+      font-weight: 600;
+      color: #71717a;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin: 16px 0 10px 0;
+    }
+
+    .section-header:first-child {
+      margin-top: 0;
+    }
+
+    /* Examples box */
+    .examples-box {
+      margin-top: 8px;
+      padding: 10px 12px;
+      background: rgba(0, 0, 0, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      border-radius: 6px;
+    }
+
+    .examples-box .examples-title {
+      font-size: 10px;
+      font-weight: 600;
+      color: #71717a;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+      margin-bottom: 8px;
+    }
+
+    .examples-box .example-item {
+      margin-bottom: 6px;
+    }
+
+    .examples-box .example-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .examples-box .example-name {
+      font-size: 10px;
+      color: #a1a1aa;
+      margin-bottom: 2px;
+    }
+
+    .examples-box .example-url {
+      font-size: 10px;
+      font-family: 'SF Mono', Monaco, monospace;
+      color: #6ee7b7;
+      word-break: break-all;
+      cursor: pointer;
+      padding: 4px 6px;
+      background: rgba(0, 0, 0, 0.2);
+      border-radius: 4px;
+      display: block;
+      transition: background 0.15s;
+    }
+
+    .examples-box .example-url:hover {
+      background: rgba(110, 231, 183, 0.1);
+    }
+
+    /* Placeholders list */
+    .placeholders-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 6px;
+      margin-bottom: 4px;
+    }
+
+    .placeholder-tag {
+      font-size: 10px;
+      color: #71717a;
+      background: rgba(0, 0, 0, 0.2);
+      padding: 3px 8px;
+      border-radius: 4px;
+    }
+
+    .placeholder-tag code {
+      color: #a5b4fc;
+      font-family: 'SF Mono', Monaco, monospace;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <!-- Header -->
+    <div class="header">
+      <div class="logo">📞</div>
+      <div class="header-text">
+        <h1>Quo (ex OpenPhone) Popup</h1>
+        <p>Screen pop for incoming calls</p>
+      </div>
+    </div>
+
+    <!-- VIEW: Setup (New/Join) -->
+    <div id="view-setup" class="view active">
+      <div class="setup-grid">
+        <div class="setup-card" id="btn-new-team">
+          <div class="setup-icon">✨</div>
+          <div class="setup-info">
+            <h3>New Team</h3>
+            <p>Create webhook URL for OpenPhone</p>
+          </div>
+        </div>
+        <div class="setup-card join" id="btn-join-team">
+          <div class="setup-icon">🔗</div>
+          <div class="setup-info">
+            <h3>Join Existing Team</h3>
+            <p>Enter credentials from teammate</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="instructions">
+        <h4>📋 How to Setup</h4>
+        <ol>
+          <li>Click <strong>"New Team"</strong> to generate your webhook URL</li>
+          <li>In OpenPhone: <strong>Settings → Integrations → Webhooks</strong></li>
+          <li>Click <strong>"Add Webhook"</strong> and paste the URL</li>
+          <li>Select only the <code>call.ringing</code> event</li>
+          <li>Save and enter your CRM URL in this extension</li>
+        </ol>
+        <div class="important">
+          ⚡ <strong>Important:</strong> Only enable <code>call.ringing</code> event — no other events needed!
+        </div>
+      </div>
+
+      <div class="privacy-note">
+        <span>🔒</span>
+        <span>Your call data is never stored. Events relay in real-time and are immediately discarded.</span>
+      </div>
+    </div>
+
+    <!-- VIEW: New Team -->
+    <div id="view-new" class="view">
+      <div class="back-link" data-back="setup">← Back</div>
+
+      <div class="error-msg" id="error-new"></div>
+
+      <div class="form-section">
+        <div class="form-group">
+          <label>Webhook URL (paste in OpenPhone)</label>
+          <div class="copy-field">
+            <input type="text" id="new-webhook-url" class="mono" readonly>
+            <button class="copy-btn" data-copy="new-webhook-url">Copy</button>
+          </div>
+          <p class="help">OpenPhone → Settings → Integrations → Webhooks → Add only <code>call.ringing</code> event</p>
+        </div>
+
+        <div class="form-group">
+          <label>Your CRM URL</label>
+          <input type="url" id="new-crm-url" placeholder="https://your-crm.com/search?phone={from}">
+          <p class="help">Available placeholders:</p>
+          <div class="placeholders-list">
+            <span class="placeholder-tag"><code>{from}</code> caller phone</span>
+            <span class="placeholder-tag"><code>{to}</code> your phone</span>
+            <span class="placeholder-tag"><code>{userId}</code></span>
+            <span class="placeholder-tag"><code>{phoneNumberId}</code></span>
+          </div>
+          <div class="examples-box">
+            <div class="examples-title">Examples (click to use)</div>
+            <div class="example-item">
+              <div class="example-name">HousecallPro</div>
+              <div class="example-url" data-target="new-crm-url">
+                https://pro.housecallpro.com/app/customers/list?search_term={from}</div>
+            </div>
+            <div class="example-item">
+              <div class="example-name">ServiceTitan</div>
+              <div class="example-url" data-target="new-crm-url">https://go.servicetitan.com/Search?query={from}</div>
+            </div>
+            <div class="example-item">
+              <div class="example-name">Jobber</div>
+              <div class="example-url" data-target="new-crm-url">https://secure.getjobber.com/search?query={from}</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-header">Team Credentials (save these!)</div>
+
+        <div class="form-group">
+          <label>Team ID</label>
+          <div class="copy-field">
+            <input type="text" id="new-team-id" class="mono" readonly>
+            <button class="copy-btn" data-copy="new-team-id">Copy</button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Team Secret</label>
+          <div class="copy-field">
+            <input type="text" id="new-team-secret" class="mono" readonly>
+            <button class="copy-btn" data-copy="new-team-secret">Copy</button>
+          </div>
+          <p class="help">⚠️ Keep this secret! Anyone with it can receive your call events.</p>
+        </div>
+      </div>
+
+      <button class="btn btn-primary" id="btn-save-new">Save & Connect</button>
+    </div>
+
+    <!-- VIEW: Join Team -->
+    <div id="view-join" class="view">
+      <div class="back-link" data-back="setup">← Back</div>
+
+      <div class="error-msg" id="error-join"></div>
+
+      <div class="form-section">
+        <div class="form-group">
+          <label>Team ID</label>
+          <input type="text" id="join-team-id" class="mono" placeholder="From your teammate">
+        </div>
+
+        <div class="form-group">
+          <label>Team Secret</label>
+          <input type="text" id="join-team-secret" class="mono" placeholder="From your teammate">
+        </div>
+
+        <div class="form-group">
+          <label>Your CRM URL</label>
+          <input type="url" id="join-crm-url" placeholder="https://your-crm.com/search?phone={from}">
+          <p class="help">Available placeholders:</p>
+          <div class="placeholders-list">
+            <span class="placeholder-tag"><code>{from}</code> caller phone</span>
+            <span class="placeholder-tag"><code>{to}</code> your phone</span>
+            <span class="placeholder-tag"><code>{userId}</code></span>
+            <span class="placeholder-tag"><code>{phoneNumberId}</code></span>
+          </div>
+          <div class="examples-box">
+            <div class="examples-title">Examples (click to use)</div>
+            <div class="example-item">
+              <div class="example-name">HousecallPro</div>
+              <div class="example-url" data-target="join-crm-url">
+                https://pro.housecallpro.com/app/customers/list?search_term={from}</div>
+            </div>
+            <div class="example-item">
+              <div class="example-name">ServiceTitan</div>
+              <div class="example-url" data-target="join-crm-url">https://go.servicetitan.com/Search?query={from}</div>
+            </div>
+            <div class="example-item">
+              <div class="example-name">Jobber</div>
+              <div class="example-url" data-target="join-crm-url">https://secure.getjobber.com/search?query={from}</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <button class="btn btn-primary" id="btn-save-join">Save & Connect</button>
+    </div>
+
+    <!-- VIEW: Connected -->
+    <div id="view-connected" class="view">
+      <div class="status-bar">
+        <div class="status-dot" id="status-dot"></div>
+        <span class="status-text" id="status-text">Checking...</span>
+      </div>
+
+      <div class="info-card">
+        <div class="info-row">
+          <span class="info-label">Team</span>
+          <span class="info-value" id="show-team-id">-</span>
+        </div>
+        <div class="info-row">
+          <span class="info-label">CRM URL</span>
+          <span class="info-value" id="show-crm-url">-</span>
+        </div>
+      </div>
+
+      <div class="toggle-row">
+        <div class="toggle-info">
+          <h4>Enable Popups</h4>
+          <p>Open CRM on incoming calls</p>
+        </div>
+        <div class="toggle on" id="toggle-enabled"></div>
+      </div>
+
+      <div class="toggle-row">
+        <div class="toggle-info">
+          <h4>Notifications</h4>
+          <p>Show desktop notification</p>
+        </div>
+        <div class="toggle on" id="toggle-notifications"></div>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn btn-secondary" id="btn-settings">Settings</button>
+        <button class="btn btn-secondary" id="btn-test">Test</button>
+      </div>
+
+      <div class="footer">
+        <a id="btn-disconnect">Disconnect</a>
+        <a id="btn-share">Share Team</a>
+      </div>
+    </div>
+
+    <!-- VIEW: Settings -->
+    <div id="view-settings" class="view">
+      <div class="back-link" data-back="connected">← Back</div>
+
+      <div class="form-section">
+        <div class="form-group">
+          <label>Team ID</label>
+          <div class="copy-field">
+            <input type="text" id="settings-team-id" class="mono" readonly>
+            <button class="copy-btn" data-copy="settings-team-id">Copy</button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Team Secret</label>
+          <div class="copy-field">
+            <input type="text" id="settings-team-secret" class="mono" readonly>
+            <button class="copy-btn" data-copy="settings-team-secret">Copy</button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Webhook URL</label>
+          <div class="copy-field">
+            <input type="text" id="settings-webhook-url" class="mono" readonly>
+            <button class="copy-btn" data-copy="settings-webhook-url">Copy</button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>CRM URL</label>
+          <input type="url" id="settings-crm-url" placeholder="https://your-crm.com/search?phone={from}">
+          <p class="help">Available placeholders:</p>
+          <div class="placeholders-list">
+            <span class="placeholder-tag"><code>{from}</code> caller phone</span>
+            <span class="placeholder-tag"><code>{to}</code> your phone</span>
+            <span class="placeholder-tag"><code>{userId}</code></span>
+            <span class="placeholder-tag"><code>{phoneNumberId}</code></span>
+          </div>
+          <div class="examples-box">
+            <div class="examples-title">Examples (click to use)</div>
+            <div class="example-item">
+              <div class="example-name">HousecallPro</div>
+              <div class="example-url" data-target="settings-crm-url">
+                https://pro.housecallpro.com/app/customers/list?search_term={from}</div>
+            </div>
+            <div class="example-item">
+              <div class="example-name">ServiceTitan</div>
+              <div class="example-url" data-target="settings-crm-url">https://go.servicetitan.com/Search?query={from}
+              </div>
+            </div>
+            <div class="example-item">
+              <div class="example-name">Jobber</div>
+              <div class="example-url" data-target="settings-crm-url">https://secure.getjobber.com/search?query={from}
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-header">Phone Format Options</div>
+
+        <div class="toggle-row">
+          <div class="toggle-info">
+            <h4>Remove +1</h4>
+            <p>Strip country code: xxxxxxxxxx</p>
+          </div>
+          <div class="toggle" id="toggle-remove-plus1"></div>
+        </div>
+
+        <div class="toggle-row">
+          <div class="toggle-info">
+            <h4>Format Phone</h4>
+            <p>Use: (xxx) xxx-xxxx</p>
+          </div>
+          <div class="toggle" id="toggle-format-phone"></div>
+        </div>
+
+        <div class="section-header">Filter Calls</div>
+
+        <div class="form-group">
+          <label>My Phone Numbers (optional)</label>
+          <textarea id="settings-filter" class="mono" rows="3" placeholder="+15551234567&#10;+15559876543"></textarea>
+          <p class="help">One per line. Only popup for calls to these numbers. Leave empty for all team calls.</p>
+        </div>
+      </div>
+
+      <button class="btn btn-primary" id="btn-save-settings">Save Changes</button>
+    </div>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="popup.js"></script>
+</body>
+
+</html>

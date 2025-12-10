@@ -1,0 +1,26 @@
+# OpenPhone Call Popup - Cloudflare Worker Configuration
+name = "openphone-relay"
+main = "src/index.ts"
+compatibility_date = "2024-01-01"
+
+# Use workers.dev subdomain (free, no custom domain needed)
+# Your URLs will be: https://openphone-relay.<your-subdomain>.workers.dev
+workers_dev = true
+
+# Durable Objects - holds WebSocket connections per team
+[durable_objects]
+bindings = [
+  { name = "TEAM_ROOMS", class_name = "TeamRoom" }
+]
+
+# Required for Durable Objects (free tier requires SQLite-backed)
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["TeamRoom"]
+
+# Environment variables (optional - for OpenPhone signature verification)
+# [vars]
+# OPENPHONE_WEBHOOK_SECRET = "your-secret-here"
+
+# Rate limiting configuration
+# Uses Cloudflare's built-in rate limiting via the worker code
