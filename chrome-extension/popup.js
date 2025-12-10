@@ -61,6 +61,7 @@ async function getSettings() {
       showNotifications: true,
       removePlus1: false,   // New: remove +1 prefix
       formatPhone: false,   // New: format as (xxx) xxx-xxxx
+      quoUserId: '',        // Auto-detected Quo user ID
     }, resolve);
   });
 }
@@ -122,6 +123,16 @@ async function showConnectedView(settings) {
   // Show info (full values on new lines)
   $('show-team-id').textContent = settings.teamId;
   $('show-crm-url').textContent = settings.baseUrl;
+  
+  // Show Quo User ID
+  const userIdEl = $('show-user-id');
+  if (settings.quoUserId) {
+    userIdEl.textContent = settings.quoUserId;
+    userIdEl.style.color = '#e4e4e7';
+  } else {
+    userIdEl.textContent = 'Visit my.quo.com to detect';
+    userIdEl.style.color = '#71717a';
+  }
   
   // Toggles
   $('toggle-enabled').classList.toggle('on', settings.enabled);
@@ -241,6 +252,7 @@ function setupEventListeners() {
     $('settings-team-id').value = settings.teamId;
     $('settings-team-secret').value = settings.teamSecret;
     $('settings-webhook-url').value = `${CONFIG.WEBHOOK_BASE}${settings.teamId}`;
+    $('settings-user-id').value = settings.quoUserId || '';
     $('settings-crm-url').value = settings.baseUrl;
     $('settings-filter').value = settings.filterNumbers || '';
     $('toggle-remove-plus1').classList.toggle('on', settings.removePlus1);

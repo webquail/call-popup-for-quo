@@ -26,6 +26,7 @@ async function getSettings() {
       showNotifications: true,
       removePlus1: false,   // Remove +1 prefix from phone
       formatPhone: false,   // Format as (xxx) xxx-xxxx
+      quoUserId: '',        // Auto-detected Quo user ID
     }, resolve);
   });
 }
@@ -196,6 +197,14 @@ async function handleIncomingCall(data) {
     return;
   }
 
+  // Filter by Quo User ID (if set)
+  if (settings.quoUserId && userId) {
+    if (settings.quoUserId !== userId) {
+      console.log('[OpenPhone] Call not for my user ID, ignoring');
+      return;
+    }
+  }
+
   // Filter by phone numbers (multiple supported, newline separated)
   if (settings.filterNumbers && settings.filterNumbers.trim()) {
     const filterList = settings.filterNumbers
@@ -330,6 +339,15 @@ chrome.runtime.onMessage.addListener((msg, sender, respond) => {
             }
           }
         });
+        respond({ ok: true });
+        break;
+        
+      case 'setQuoUserId':
+        // Save the detected user ID from content script
+        await new Promise(resolve => {
+          chrome.storage.sync.set({ quoUserId: msg.userId }, resolve);
+        });
+        console.log('[OpenPhone] Quo User ID saved:', msg.userId);
         respond({ ok: true });
         break;
         

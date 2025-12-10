@@ -1,16 +1,26 @@
 {
   "manifest_version": 3,
   "name": "Call Popup for Quo (ex OpenPhone)",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Screen pop for incoming Quo (ex OpenPhone) calls. Opens your CRM instantly when calls come in.",
   "permissions": [
     "tabs",
     "storage",
     "notifications"
   ],
+  "host_permissions": [
+    "https://my.quo.com/*"
+  ],
   "background": {
     "service_worker": "background.js"
   },
+  "content_scripts": [
+    {
+      "matches": ["https://my.quo.com/*"],
+      "js": ["content.js"],
+      "run_at": "document_start"
+    }
+  ],
   "action": {
     "default_popup": "popup.html",
     "default_icon": {
@@ -23,5 +33,11 @@
     "16": "icons/icon16.png",
     "48": "icons/icon48.png",
     "128": "icons/icon128.png"
-  }
+  },
+  "web_accessible_resources": [
+    {
+      "resources": ["injected.js"],
+      "matches": ["https://my.quo.com/*"]
+    }
+  ]
 }

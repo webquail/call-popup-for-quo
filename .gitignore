@@ -21,3 +21,4 @@ Thumbs.db
 # Build output
 dist/
 
+chrome-extension.zip

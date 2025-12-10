@@ -576,8 +576,8 @@ function landingPage(): string {
         <article class="step">
           <div class="step-number">4</div>
           <div class="step-content">
-            <h3>Receive Calls</h3>
-            <p>When a call comes in, your CRM opens automatically with the caller's info!</p>
+            <h3>Visit Quo & Receive Calls</h3>
+            <p>Your User ID is auto-detected when you visit Quo. Only your calls will trigger popups!</p>
           </div>
         </article>
       </div>
@@ -617,9 +617,9 @@ function landingPage(): string {
           <p>Share credentials with your whole team</p>
         </div>
         <div class="feature">
-          <div class="feature-icon">🎛️</div>
-          <h3>Phone Filtering</h3>
-          <p>Only popup for specific phone lines</p>
+          <div class="feature-icon">🎯</div>
+          <h3>Auto-Detect User</h3>
+          <p>Only your calls trigger popups</p>
         </div>
         <div class="feature">
           <div class="feature-icon">📱</div>

@@ -777,6 +777,10 @@
           <span class="info-label">CRM URL</span>
           <span class="info-value" id="show-crm-url">-</span>
         </div>
+        <div class="info-row">
+          <span class="info-label">Quo User ID</span>
+          <span class="info-value" id="show-user-id" style="color: #71717a;">Visit my.quo.com to detect</span>
+        </div>
       </div>
 
       <div class="toggle-row">
@@ -834,7 +838,13 @@
             <button class="copy-btn" data-copy="settings-webhook-url">Copy</button>
           </div>
         </div>
-
+        
+        <div class="form-group">
+          <label>Your Quo User ID (auto-detected)</label>
+          <input type="text" id="settings-user-id" class="mono" readonly placeholder="Visit my.quo.com to detect">
+          <p class="help">Auto-detected when you open Quo. Only your calls will trigger popups.</p>
+        </div>
+        
         <div class="form-group">
           <label>CRM URL</label>
           <input type="url" id="settings-crm-url" placeholder="https://your-crm.com/search?phone={from}">
