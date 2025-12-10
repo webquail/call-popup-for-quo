@@ -51,7 +51,7 @@ export default {
         description: 'This server relays webhook events in real-time. No data is ever written to disk, database, or any persistent storage.',
         logging: 'We log timestamps and event types for debugging. We never log phone numbers, caller info, or any personal data.',
         encryption: 'All connections use TLS encryption (HTTPS/WSS).',
-        openSource: 'https://github.com/your-repo/openphone-call-popup'
+        openSource: 'https://github.com/webquail/call-popup-for-quo'
       });
     }
 
